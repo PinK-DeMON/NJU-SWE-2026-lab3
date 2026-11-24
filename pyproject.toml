@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hotel-booking-system"
+version = "0.1.0"
+description = "酒店预订系统（软件工程实验三：基于实验二 UML 设计的实现）"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pylint>=3.0"]
+
+[project.scripts]
+hotel-booking-server = "run_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hotel_booking*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
+
+[tool.pylint.main]
+py-version = "3.11"
+ignore-paths = ["tests"]
+
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.pylint.design]
+max-args = 10
+max-positional-arguments = 10
+max-attributes = 18
+max-locals = 20
+max-public-methods = 30
