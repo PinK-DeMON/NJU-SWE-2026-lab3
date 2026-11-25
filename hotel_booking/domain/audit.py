@@ -1,4 +1,4 @@
-"""站内消息与审计日志领域模型，对应 UML 类图中的“消息与审计”包。"""
+"""站内消息与只读审计日志领域模型（UML: Message / OperationLog）。"""
 
 from __future__ import annotations
 
@@ -6,13 +6,11 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from hotel_booking.config import format_dt
+from hotel_booking.domain import model_to_dict
 
 
 @dataclass
 class Message:
-    """站内消息实体（UML: Message）。"""
-
     message_id: int | None
     receiver_id: int
     title: str
@@ -22,25 +20,14 @@ class Message:
     created_at: datetime | None = None
 
     def mark_read(self) -> None:
-        """标记消息已读（UML: +标记已读(): void）。"""
         self.is_read = True
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "message_id": self.message_id,
-            "receiver_id": self.receiver_id,
-            "title": self.title,
-            "content": self.content,
-            "is_read": self.is_read,
-            "related_order_no": self.related_order_no,
-            "created_at": format_dt(self.created_at),
-        }
+        return model_to_dict(self)
 
 
 @dataclass(frozen=True)
 class OperationLog:
-    """只读审计操作日志实体（UML: OperationLog，REQ-020 要求不可修改或删除）。"""
-
     log_id: int | None
     operator_id: int | None
     operator_role: str
@@ -53,15 +40,4 @@ class OperationLog:
     created_at: datetime
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "log_id": self.log_id,
-            "operator_id": self.operator_id,
-            "operator_role": self.operator_role,
-            "hotel_id": self.hotel_id,
-            "operation_type": self.operation_type,
-            "target_type": self.target_type,
-            "target_id": self.target_id,
-            "before_value": self.before_value,
-            "after_value": self.after_value,
-            "created_at": format_dt(self.created_at),
-        }
+        return model_to_dict(self)

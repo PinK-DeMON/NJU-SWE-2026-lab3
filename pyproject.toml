@@ -30,7 +30,7 @@ py-version = "3.11"
 ignore-paths = ["tests"]
 
 [tool.pylint.format]
-max-line-length = 100
+max-line-length = 120
 
 [tool.pylint.design]
 max-args = 10
